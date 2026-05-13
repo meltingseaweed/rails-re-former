@@ -1,0 +1,23 @@
+<%# <h2>My Form</h2> %>
+<%# <form action="/users" method="post" data-turbo=false accept-charset="UTF-8"> %>
+    <%# <input type="hidden" name="authenticity_token" value="<%= form_authenticity_token" > %>
+    <%# <label for="username">Username:</label> %>
+    <%# <input type="text" id="username" name="user[username]"><br><br> %>
+    <%# <label for="email">Email:</label> %>
+    <%# <input type="email" id="email" name="user[email]"><br><br> %>
+    <%# <label for="password">Password:</label> %>
+    <%# <input type="password" id="password" name="user[password]"><br><br> %>
+    <%# <input type="submit" value="Submit This Form"> %> <%# %>
+<%# </form> %>
+
+<%= form_with model: @user do |user|%>
+    <%= label_tag(:username, "Choose your Username:") %>
+    <%= user.text_field :username, placeholder: "unique nickname", value: "user:" %>
+    <%= label_tag(:email, "What's your email:") %>
+    <%= user.email_field :email, placeholder: "youremail@something.com" %>
+    <%= label_tag(:password, "Specify a distinct password:") %>
+    <%= user.password_field(:password, placeholder: "ajgUBG1%23") %>
+    <%= user.submit "Submit" %>
+<% end %>
+
+
