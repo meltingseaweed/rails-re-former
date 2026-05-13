@@ -1,0 +1,23 @@
+<h2>Edit User</h2><br><br>
+
+<% if @user.errors.any? %>
+    <div id="error_explanation">
+        <h2><%= pluralize(@user.errors.count, "error") %> stopped this user from being saved:</h2>
+
+        <ul>
+        <% @user.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+        <% end %>
+        </ul>
+    </div>
+<% end %>
+
+<%= form_with model: @user do |user|%>
+    <%= label_tag(:username, "Choose your Username:") %>
+    <%= user.text_field :username, placeholder: "unique nickname"%>
+    <%= label_tag(:email, "What's your email:") %>
+    <%= user.email_field :email, placeholder: "youremail@something.com" %>
+    <%= label_tag(:password, "Specify a distinct password:") %>
+    <%= user.password_field(:password, placeholder: "ajgUBG1%23") %>
+    <%= user.submit "Submit" %>
+<% end %>
